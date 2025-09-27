@@ -1,0 +1,62 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EEG/ECG Multi-Channel Data Plotter</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.26.0/plotly.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.3.2/papaparse.min.js"></script>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>EEG/ECG Multi-Channel Data Plotter</h1>
+      <p>Interaction visualization tool for scrollable</p>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="fileInput">Load CSV File</label>
+        <input type="file" id="fileInput" accept=".csv" />
+      </div>
+
+      <div class="control-group">
+        <label for="scalingMode">Scaling Mode</label>
+        <select id="scalingMode">
+          <option value="separate">Separate Y-Axes (EEG vs ECG)</option>
+          <option value="normalized">Normalized (0-1 range)</option>
+          <option value="original">Original Units</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label for="channelFilter">Channel Filter:</label>
+        <select id="channelFilter">
+          <option value="all">All Channels</option>
+          <option value="eeg">EEG Only</option>
+          <option value="ecg">ECG Only</option>
+          <option value="cm">CM Only</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="plotContainer" class="plot-container">
+      <div class="status">Please load a CSV to begin visualization</div>
+    </div>
+
+    <div id="infoPanel" class="info-panel" style="display: none">
+      <div class="info-section">
+        <h4>Data Summary</h4>
+        <div id="dataSummary"></div>
+      </div>
+      <div class="info-section">
+        <h4>Available Channel</h4>
+        <div id="channelInfo" class="channel-list"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
